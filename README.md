@@ -1,99 +1,61 @@
-# AlphaZero Gomoku Strategies and MCTS Implementations
+# RawGomoku
 
-This repository contains Python implementations of various strategies and algorithms for playing Gomoku, including AlphaZero-based learning and Monte Carlo Tree Search (MCTS).
+<p align="center">
+  <a href="#license"><img src="https://img.shields.io/badge/license-see%20repo-0E7C66.svg" alt="License"></a> <a href="#paper-or-reference"><img src="https://img.shields.io/badge/paper-reference-1F4E79.svg" alt="Paper or reference"></a> <img src="https://img.shields.io/badge/language-Python-3776AB.svg" alt="Python">
+</p>
 
-## File Overview
+<p align="center">
+  <strong>Gomoku strategies, MCTS baselines, and AlphaZero-style self-play experiments.</strong>
+</p>
 
-1. **`alpha0v2_strategy.py`**
-   - Implements the AlphaZero framework for training and playing Gomoku.
-   - Contains functions for model training, evaluation, and self-play using an MCTS-based policy-value network.
+<p align="center">
+  <img src="assets/readme-figure.png" alt="RawGomoku overview" width="100%">
+</p>
 
-2. **`alpha0v2_strategy_v2.py`**
-   - An updated version of `alpha0v2_strategy.py` with optimizations and improvements in MCTS and self-play.
+The overview figure shows the full game-AI loop: encode the board, search with MCTS, train a policy-value network from self-play, and evaluate new checkpoints against baselines.
 
-3. **`mcts_strategy.py`**
-   - Implements a pure MCTS-based strategy for Gomoku.
-   - Suitable for comparison with learning-based strategies like AlphaZero.
+## Overview
 
-4. **`mctsv2_strategy.py`**
-   - A second version of the MCTS strategy with additional heuristic features for move evaluation and selection.
+RawGomoku is a game-AI workspace for comparing random play, MCTS variants, and AlphaZero-style policy-value training on Gomoku. The repository keeps playable strategy implementations alongside training notebooks, weights, and logs for evaluation.
 
-5. **`mctsv4_strategy.py`**
-   - A more advanced version of MCTS with further improvements and enhancements.
+## What Is Included
 
-6. **`random_strategy.py`**
-   - Implements a simple random strategy for Gomoku.
-   - Useful as a baseline for evaluating other strategies.
+- `alpha0v2_strategy.py`, `alpha0v2_strategy_v2.py`: AlphaZero-style strategy implementations.
+- `mcts_strategy.py`, `mctsv2_strategy.py`, `mctsv4_strategy.py`: MCTS baseline and enhanced variants.
+- `random_strategy.py`: simple baseline strategy.
+- `alphazero_training*.ipynb`: training notebooks for self-play experiments.
+- `weights/`, `weights_v2/`, `training_log/`: saved checkpoints and training logs.
 
-# AlphaZero Gomoku Training and Strategies
+## Quick Start
 
-This repository contains scripts and notebooks for training an AlphaZero-based AI for playing Gomoku, along with various strategies implemented using Monte Carlo Tree Search (MCTS) and random strategies.
+1. `git clone git@github.com:Hik289/RawGomoku.git`
+2. `python -m venv .venv && source .venv/bin/activate`
+3. `python -m pip install -U pip numpy matplotlib torch`
+4. Run the strategy scripts directly for baseline matches, or open the training notebooks for self-play experiments.
 
-## File Structure
+## Suggested Workflow
 
-### Training Scripts and Notebooks
-- **`alphazero_training.ipynb`**: Initial notebook for training AlphaZero on Gomoku.
-- **`alphazero_training_v2.ipynb`**: Updated version of the training notebook with improved strategies.
-- **`alphazero_training_v3.ipynb`**: Further optimized training notebook.
-- **`alphazero_training_v3_copy*.ipynb`**: Backups and variations of the training scripts.
+1. Start with the smallest runnable script or notebook listed above.
+2. Keep raw data paths and credentials outside the repository.
+3. Save generated figures, tables, and reports under the existing result folders.
+4. When an experiment becomes stable, record the exact data window, parameters, and command used to reproduce it.
 
-### Strategy Implementations
-- **`alpha0v2_strategy.py`**: Implements AlphaZero MCTS strategy for playing Gomoku.
-- **`alpha0v2_strategy_v2.py`**: Improved version of AlphaZero strategy.
-- **`mcts_strategy.py`**: Classic MCTS-based strategy.
-- **`mctsv2_strategy.py`**: Enhanced MCTS strategy with additional optimizations.
-- **`mctsv4_strategy.py`**: Further improved MCTS strategy.
-- **`random_strategy.py`**: Simple random strategy for Gomoku.
+## Repository Map
 
-## How to Use
+- `assets/readme-figure.png`: README overview figure.
+- Project scripts and notebooks: core research entry points.
+- Result or report folders: generated artifacts used for analysis and review.
 
-### Training
-1. Open any of the training notebooks (e.g., `alphazero_training_v3.ipynb`) in Jupyter Notebook or JupyterLab.
-2. Configure parameters such as board size, number of simulations, and learning rate.
-3. Run the cells sequentially to train the AlphaZero model.
+## Paper or Reference
 
-### Playing
-1. Use one of the strategy scripts (e.g., `alpha0v2_strategy.py`) to load the trained AlphaZero model.
-2. Play against various strategies (random or MCTS) by running the provided `play_with_model_and_strategy` function.
+No external paper link is currently attached to this project. For now, the code, notebooks, and notes in this repository are the primary reference artifact.
 
-### Evaluation
-- Use `play_with_model_and_strategy` in conjunction with different strategies to evaluate AlphaZero's performance.
+## License
 
+This repository includes a `LICENSE` file. Review it before reuse or redistribution.
 
-## Getting Started
+## Maintenance Notes
 
-### Prerequisites
-
-- Python 3.7+
-- Required libraries:
-  - `numpy`
-  - `torch` (for AlphaZero-based strategies)
-  - `matplotlib` (for visualizations)
-  - `turtle` (optional for graphical board rendering)
-
-### How to Use
-
-1. **Training AlphaZero**:
-   - Use `alpha0v2_strategy.py` or `alpha0v2_strategy_v2.py` to train the AlphaZero model.
-   - Customize parameters like board size, number of iterations, and self-play simulations.
-
-2. **Testing Against Other Strategies**:
-   - Load pre-trained AlphaZero weights.
-   - Use the `play_with_model_and_strategy` function to test AlphaZero against `mcts_strategy`, `mctsv2_strategy`, `mctsv4_strategy`, or `random_strategy`.
-
-3. **Visualizing the Board**:
-   - Use the `turtle`-based board rendering functions provided in the scripts for a graphical representation of the game state.
-
-### Example: Playing Against a Random Strategy
-
-```python
-from alpha0v2_strategy_v2 import AlphaZeroNet, play_with_model_and_strategy
-from random_strategy import play as random_play
-
-board_size = 7
-model = AlphaZeroNet(board_size)
-alpha_zero_wins, random_strategy_wins, draws = play_with_model_and_strategy(
-    model, random_play, board_size=board_size, rounds=10
-)
-
-print(f"AlphaZero Wins: {alpha_zero_wins}, Random Strategy Wins: {random_strategy_wins}, Draws: {draws}")
+- Add a pinned environment file if this project is prepared for external installation.
+- Keep large datasets outside Git and document where each script expects them locally.
+- Prefer small, named experiment outputs over overwriting shared result files.
